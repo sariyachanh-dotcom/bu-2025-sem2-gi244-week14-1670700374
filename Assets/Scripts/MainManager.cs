@@ -63,13 +63,14 @@ public class MainManager : MonoBehaviour
         string p = Application.persistentDataPath;//"C:\\Users\\Administrator\\Desktop+";
         string fileName = "saveData.json";
         string fullPath = Path.Combine(p, fileName);
+        if (File.Exists(fullPath))
+        {
+            string j = File.ReadAllText(fullPath);
+            Debug.Log(j);
+            SaveData data = JsonUtility.FromJson<SaveData>(j);
+            TeamColor = data.TeamColor;
+        }
 
-        string j = File.ReadAllText(fullPath);
-        Debug.Log(j);
-        SaveData data = JsonUtility.FromJson<SaveData>(j);
-        TeamColor = data.TeamColor;
-
-        
         //string j = PlayerPrefs.GetString("saveData");
         //Debug.Log(j);
         //SaveData data = JsonUtility.FromJson<SaveData>(j);
